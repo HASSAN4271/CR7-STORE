@@ -1,0 +1,274 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f9f9f9;
+  color: #222;
+}
+
+header {
+  text-align: center;
+  padding: 30px;
+  background: #004aad;
+  color: white;
+}
+
+header h1 {
+  font-size: 2.5rem;
+}
+
+/* Guide Section */
+.guide-slider {
+  max-width: 900px;
+  margin: 50px auto;
+  overflow: hidden;
+  position: relative;
+}
+
+.guide-slide {
+  display: none;
+  text-align: center;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.guide-slide.active {
+  display: block;
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-icon {
+  font-size: 60px;
+  color: #004aad;
+  margin-bottom: 20px;
+}
+
+.guide-slide h2 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.guide-slide p {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.step-image {
+  max-width: 100%;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Tips Box */
+.tips-box {
+  margin-top: 15px;
+  padding: 15px;
+  border-left: 5px solid #004aad;
+  background: #f0f4ff;
+  text-align: left;
+  border-radius: 8px;
+}
+
+.tips-box h4 {
+  margin-bottom: 5px;
+  color: #004aad;
+}
+
+.tips-box.warning {
+  border-left-color: crimson;
+  background: #ffe6e6;
+}
+
+.tips-box.warning h4 {
+  color: crimson;
+}
+
+/* CTA Box */
+.cta-box {
+  margin-top: 25px;
+  background: linear-gradient(135deg, #004aad, #0073e6);
+  color: white;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.cta-btn {
+  display: inline-block;
+  margin-top: 15px;
+  background: white;
+  color: #004aad;
+  font-weight: bold;
+  padding: 12px 25px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+  background: #ffb400;
+  color: #222;
+}
+
+/* Navigation Buttons */
+.guide-nav {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px auto;
+  max-width: 900px;
+}
+
+.guide-nav button {
+  padding: 12px 20px;
+  background: #004aad;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.guide-nav button:hover {
+  background: #0073e6;
+}
+/* <!-- ////////////////////////////////////////////////////////////FOOTER STYLING START////////////////////////////////////////////////////////////////// --> */
+/* <!-- ////////////////////////////////////////////////////////////FOOTER LINKS STYLING////////////////////////////////////////////////////////////////// --> */
+.footer {
+  height: 70vh;
+  width: 100%;
+  margin-top: 100px;
+}
+.footer-links {
+  height: 10%;
+  width: 70%;
+  display: flex;
+  justify-self: center;
+  border: 2px solid #1da1db;
+}
+.social-links {
+  width: 25%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px solid #1da1db;
+  transition: all linear 0.1s;
+}
+.social-links:hover {
+  color: #1da1db;
+  cursor: pointer;
+}
+/* <!-- ////////////////////////////////////////////////////////////FOOTER REAL STYLING START////////////////////////////////////////////////////////////////// --> */
+.footer-real {
+  height: 90%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-content: space-evenly;
+  background-color: #19196f;
+}
+.footer-real-boxes {
+  height: 90%;
+  width: 88%;
+  display: flex;
+  justify-content: space-evenly;
+}
+.footer-real-box {
+  height: 90%;
+  width: 20%;
+  gap: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.footer-real-box-heading {
+  color: white;
+  font-weight: bolder;
+  font-size: 18px;
+}
+.footer-real-box-subtitle {
+  font-size: 17px;
+  line-height: 1.5rem;
+  color: rgba(223, 205, 205, 0.76);
+}
+.footer-copyright {
+  font-size: 17px;
+  line-height: 1.5rem;
+  color: rgba(223, 205, 205, 0.76);
+}
+/* Back to Top Button */
+#backToTop {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%; /* makes it circular */
+  background-color: orange; /* deep navy */
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  visibility: hidden;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+#backToTop:hover {
+  background-color: #1590c3; /* hover color */
+  transform: translateY(-5px);
+}
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .guide-slide h2 {
+    font-size: 1.5rem;
+  }
+
+  .guide-slide p {
+    font-size: 1rem;
+  }
+}
+/* Curtain Animation */
+.curtain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  z-index: 3000; /* above everything */
+  animation: curtainSlide 1.5s ease forwards;
+}
+
+@keyframes curtainSlide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}

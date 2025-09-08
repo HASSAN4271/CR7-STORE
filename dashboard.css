@@ -1,0 +1,925 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+}
+@font-face {
+  font-family: "Brightwall";
+  src: url("fonts/Brightwall-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  z-index: 9999;
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: transform 1.2s ease;
+}
+
+body.loaded::before {
+  transform: scaleX(0);
+}
+/* Preloader covers whole page */
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: #111; /* dark background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 1s ease, visibility 1s ease; /* smooth fade */
+}
+
+/* Preloader full screen */
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+/* Button style */
+.loading-btn {
+  background: rgb(91, 196, 91);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: wait;
+  box-shadow: 0 0 15px rgba(91, 196, 91, 0.6);
+  opacity: 0;
+  transform: scale(0.5);
+  animation: buttonIn 0.6s ease forwards;
+}
+
+/* Spinner */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid white;
+  border-top: 3px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Animations */
+@keyframes spin {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes buttonIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes buttonOut {
+  to {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+/* When preloader is hidden */
+#preloader.hidden {
+  opacity: 1;
+  visibility: hidden;
+}
+
+#preloader.hidden .loading-btn {
+  animation: buttonOut 0.6s ease forwards;
+}
+/* <!-- ///////////////////////////////////////////////////////////////////////////WARNING STYLING START////////////////////////////////////////////////////////////////// --> */
+
+.warning {
+  height: 5vh;
+  display: flex;
+  align-items: center;
+  background-color: red;
+}
+.warning p {
+  color: white;
+  font-weight: bolder;
+  margin-left: 50px;
+}
+.warning i {
+  margin-right: 20px;
+}
+.warning button {
+  margin-right: 50px;
+  margin-left: auto;
+  background-color: transparent;
+  border-style: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 12px;
+}
+/* <!-- ///////////////////////////////////////////////////////////////////////////WARNING STYLING END////////////////////////////////////////////////////////////////// --> */
+
+/* <!-- ///////////////////////////////////////////////////////////////////////////NAVBAR STYLING START////////////////////////////////////////////////////////////////// --> */
+
+nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 10vh;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: white;
+  border-bottom: 1px solid #1da1db;
+}
+.nav-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 25%;
+}
+.nav-left a {
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+}
+.jer {
+  color: #1da1db;
+  font-family: "Brightwall", cursive;
+}
+.nav-logo {
+  width: 60px;
+  height: 50px;
+  margin-right: 20px;
+  background-image: url(logo1.png);
+  background-size: cover;
+}
+.logo-name {
+  font-size: 20px;
+}
+.nav-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  font-weight: bold;
+  width: 50%;
+  height: 100%;
+}
+.nav-mid div {
+  height: 100%;
+  line-height: 5rem;
+  transition: color linear 0.2s;
+}
+.nav-mid div a {
+  transition: color linear 0.2s;
+  text-decoration: none;
+  color: black;
+}
+.nav-mid div a:hover {
+  color: #1590c3;
+}
+.nav-mid div:hover {
+  cursor: pointer;
+  color: #1da1db;
+  border-bottom: 2px solid #1da1db;
+}
+.nav-right {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 10%;
+}
+.nav-right a {
+  color: black;
+}
+.nav-btn {
+  width: 100%;
+  padding: 8px;
+  color: white;
+  font-weight: bolder;
+  font-size: 16px;
+  background-color: #1da1db;
+  border-radius: 5px;
+  border-style: none;
+  cursor: pointer;
+}
+.nav-btn:hover {
+  background-color: #0b5a7c;
+}
+.mag {
+  transition: all linear 0.1s;
+}
+.mag:hover {
+  color: #1da1db;
+  cursor: pointer;
+}
+.basket {
+  transition: all linear 0.1s;
+}
+.basket:hover {
+  color: #1da1db;
+  cursor: pointer;
+}
+/* <!-- ///////////////////////////////////////////////////////////////////////////NAVBAR STYLING END////////////////////////////////////////////////////////////////// --> */
+
+/* <!-- ///////////////////////////////////////////////////////////////////////////DROPDOWN STYLING START////////////////////////////////////////////////////////////////// --> */
+.dropdown {
+  opacity: 0;
+  position: absolute;
+  top: 90px; /* keeps it under the navbar */
+  left: 0; /* aligns with navbar */
+  width: 100%; /* spans full width */
+  display: flex;
+  justify-content: center;
+  height: auto;
+  z-index: 1000;
+  transition: opacity 0.4s ease-out;
+  pointer-events: none;
+}
+.jersey {
+  position: relative;
+}
+.jersey-dropdown {
+  margin: 0;
+  position: relative; /* relative, not absolute */
+  display: flex;
+  flex-direction: column;
+  margin-top: 45px;
+  margin-left: 100px;
+  align-items: center;
+}
+
+.jersey-dropdown div {
+  border-bottom: 1px dashed gray;
+  width: 200px; /* fixed width looks cleaner */
+  padding: 12px;
+  color: white;
+  background-color: #192a3d;
+}
+.jersey-dropdown a {
+  text-decoration: none;
+  color: white;
+}
+.jersey-dropdown a:hover {
+  color: #1da1db;
+}
+.jersey-dropdown div:hover {
+  color: #1da1db;
+}
+
+/* <!-- ///////////////////////////////////////////////////////////////////////////DROPDOWN STYLING END////////////////////////////////////////////////////////////////// --> */
+
+/* <!-- ////////////////////////////////////////////////////////////DASHBOARD STYLING START////////////////////////////////////////////////////////////////// --> */
+.main {
+  width: 100%;
+  display: flex;
+}
+.dash-boxes {
+  width: 25%;
+}
+.dash-boxes div {
+  width: 87%;
+  height: 230px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  font-size: 50px;
+  font-weight: bold;
+  color: #192a3d;
+  margin-top: 20px;
+  margin-left: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.582);
+}
+.dash-boxes i {
+  color: #1590c3;
+}
+.dashboard a {
+  color: #192a3d;
+  text-decoration: none;
+}
+.dash-boxes span {
+  font-weight: lighter;
+  font-size: 20px;
+}
+.dash-boxes div:hover {
+  background-color: #a7d7ff57;
+  cursor: pointer;
+}
+.dash-pay-box p {
+  font-size: 40px;
+}
+/* <!-- ////////////////////////////////////////////////////////////DASHBOARD BOXES STYLING END////////////////////////////////////////////////////////////////// --> */
+/* <!-- ////////////////////////////////////////////////////////////DASHBOARD USER INFO STYLING START////////////////////////////////////////////////////////////////// --> */
+.dash-acc {
+  width: 80%;
+  height: 80vh;
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-left: 4px solid brown;
+}
+.dash-accs-box {
+  width: 40%;
+  height: 100%;
+  margin-left: 100px;
+  border-radius: 10px;
+  box-shadow: 0 0 30px 2px black;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex-direction: column;
+}
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.remove-btn {
+  background: crimson;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.remove-btn:hover {
+  background: darkred;
+}
+.upload-label {
+  background: #5c6bc0;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+
+#pfpPreview {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #5c6bc0;
+  margin-bottom: 10px;
+}
+.dash-accs-box button {
+  width: 100px;
+}
+.ss {
+  height: 100%;
+  width: 100%;
+}
+.ss p {
+  font-size: 25px;
+  margin-top: 50px;
+}
+.ss span {
+  padding: 10px;
+  width: 100%;
+  height: 100px;
+  margin-left: 50px;
+  font-size: 20px;
+  color: #0b5a7c;
+  font-weight: bold;
+  border-bottom: 2px solid #5c6bc0;
+}
+/* <!-- ////////////////////////////////////////////////////////////DASHBOARD USER INFO STYLING END////////////////////////////////////////////////////////////////// --> */
+
+/* <!-- ////////////////////////////////////////////////////////////DASHBOARD PAYMENT STYLING START////////////////////////////////////////////////////////////////// --> */
+.dash-pay {
+  width: 80%;
+  height: 80vh;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  border-left: 4px solid brown;
+}
+.dash-pays-box {
+  width: 60%;
+  height: 100%;
+  margin-left: 100px;
+  border-radius: 10px;
+  box-shadow: 0 0 30px 2px black;
+  display: flex;
+  justify-content: space-evenly;
+  flex-direction: column;
+}
+.dash-pay-head {
+  margin-left: 60px;
+  color: #192a3d;
+  font-weight: bold;
+  font-size: 25px;
+}
+.pay-color {
+  color: #a5ace7;
+}
+.payment-meth-boxes {
+  height: 80%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+}
+.boxestop {
+  width: 100%;
+  height: 55%;
+  perspective: 800px;
+  display: flex;
+  justify-content: space-evenly;
+}
+.boxestop div {
+  height: 90%;
+  width: 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: 4px solid gray;
+  transition: all linear 0.2s;
+}
+.boxestop div:hover {
+  cursor: pointer;
+  transform: translateZ(20px);
+}
+.boxestop div p {
+  font-size: 20px;
+}
+.boxesbot {
+  width: 100%;
+  height: 55%;
+  perspective: 800px;
+  display: flex;
+  justify-content: space-evenly;
+}
+.boxesbot div {
+  height: 90%;
+  width: 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: 4px solid gray;
+  transition: all linear 0.2s;
+}
+.boxesbot div:hover {
+  cursor: pointer;
+  transform: translateZ(20px);
+}
+.boxesbot div p {
+  font-size: 20px;
+}
+.hide {
+  display: none;
+}
+.payment-box {
+  display: none;
+  position: relative;
+  border: 4px solid gray;
+  width: 200px;
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 10px;
+}
+
+.payment-box.selected {
+  border: 4px solid #5c6bc0;
+}
+
+.tick {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: #5c6bc0;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.payment-box.selected .tick {
+  display: flex;
+}
+.hide {
+  display: none;
+}
+/* <!-- ////////////////////////////////////////////////////////////DASHBOARD PAYMENT STYLING END////////////////////////////////////////////////////////////////// --> */
+
+/* <!-- ////////////////////////////////////////////////////////////DASHBOARD CART STYLING START////////////////////////////////////////////////////////////////// --> */
+
+.dash-cart {
+  width: 80%;
+  height: 80vh;
+  margin-top: 20px;
+  border-left: 4px solid brown;
+}
+.dash-carts-box {
+  width: 80%;
+  height: 70%;
+  margin-left: 100px;
+  display: flex;
+  justify-content: space-evenly;
+  flex-direction: column;
+}
+.dash-carts-box span {
+  color: #192a3d;
+  font-size: 50px;
+  font-weight: bolder;
+}
+.cart-box {
+  width: 80%;
+  height: 6vh;
+  display: flex;
+  align-items: center;
+  padding-left: 20px;
+  font-size: 18px;
+  border-radius: 5px;
+
+  background-color: #a7d7ff57;
+}
+.cart-box p {
+  margin-left: 20px;
+}
+.dash-carts-box button {
+  padding: 14px;
+  font-weight: bolder;
+  color: #192a3d;
+  border-radius: 5px;
+  border-style: none;
+  background-color: #a7d7ff57;
+  font-size: 20px;
+  width: max-content;
+  transition: all linear 0.2s;
+}
+.dash-carts-box button:hover {
+  cursor: pointer;
+  background-color: #1590c3;
+  color: white;
+}
+.hide {
+  display: none;
+}
+/* <!-- ////////////////////////////////////////////////////////////DASHBOARD CART STYLING END////////////////////////////////////////////////////////////////// --> */
+
+/* <!-- ////////////////////////////////////////////////////////////FOOTER STYLING START////////////////////////////////////////////////////////////////// --> */
+/* <!-- ////////////////////////////////////////////////////////////FOOTER LINKS STYLING////////////////////////////////////////////////////////////////// --> */
+.footer {
+  height: 70vh;
+  width: 100%;
+  margin-top: 100px;
+}
+.footer-links {
+  margin-top: 200px;
+  height: 10%;
+  width: 70%;
+  display: flex;
+  justify-self: center;
+  border: 2px solid #1da1db;
+}
+.social-links {
+  width: 25%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px solid #1da1db;
+  transition: all linear 0.1s;
+}
+.social-links:hover {
+  color: #1da1db;
+  cursor: pointer;
+}
+
+/* <!-- ////////////////////////////////////////////////////////////FOOTER REAL STYLING START////////////////////////////////////////////////////////////////// --> */
+.footer-real {
+  height: 90%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-content: space-evenly;
+  background-color: #19196f;
+}
+.footer-real-boxes {
+  height: 90%;
+  width: 88%;
+  display: flex;
+  justify-content: space-evenly;
+}
+.footer-real-box {
+  height: 90%;
+  width: 20%;
+  gap: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.footer-real-box-heading {
+  color: white;
+  font-weight: bolder;
+  font-size: 18px;
+}
+.footer-real-box-subtitle {
+  font-size: 17px;
+  line-height: 1.5rem;
+  color: rgba(223, 205, 205, 0.76);
+}
+.footer-copyright {
+  font-size: 17px;
+  line-height: 1.5rem;
+  color: rgba(223, 205, 205, 0.76);
+}
+/* Back to Top Button */
+#backToTop {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  background-color: orange;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  visibility: hidden;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+#backToTop:hover {
+  background-color: #1590c3;
+  transform: translateY(-5px);
+}
+.guide-button {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  width: 100px;
+  height: 100px;
+  border: none;
+  border-radius: 50%; /* makes it circular */
+  background-color: orange; /* deep navy */
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+.guide-button i {
+  font-size: 40px;
+}
+.guide-button:hover {
+  background-color: #1590c3; /* hover color */
+  transform: translateY(-5px);
+}
+/* SEARCH OVERLAY */
+.search-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 2000;
+}
+
+.search-overlay.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  width: 60%;
+  max-width: 600px;
+  border-bottom: 2px solid #1da1db;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px;
+  font-size: 40px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+}
+
+.search-box input::placeholder {
+  font-size: 40px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.search-box button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  color: white;
+}
+
+.close-btn {
+  position: absolute;
+  top: 25px;
+  right: 40px;
+  font-size: 35px;
+  color: white;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.close-btn:hover {
+  color: #1da1db;
+}
+.logout-btn {
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: #cc0000;
+  transform: scale(1.05);
+}
+/* ===================================================
+   RESPONSIVE MEDIA QUERIES
+   =================================================== */
+
+/* Large tablets & small laptops */
+@media (max-width: 1200px) {
+  .nav-mid {
+    gap: 15px;
+    font-size: 14px;
+  }
+
+  .dash-boxes {
+    width: 30%;
+  }
+
+  .footer-real-box {
+    width: 25%;
+  }
+}
+
+/* Tablets */
+@media (max-width: 992px) {
+  nav {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 10px;
+    text-align: center;
+  }
+
+  .nav-left,
+  .nav-mid,
+  .nav-right {
+    width: 100%;
+    justify-content: center;
+    margin: 5px 0;
+  }
+
+  .dash-boxes {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+  }
+
+  .dash-boxes div {
+    width: 45%;
+    margin: 10px 0;
+    font-size: 30px;
+    height: 180px;
+  }
+
+  .dash-acc,
+  .dash-pay,
+  .dash-cart {
+    flex-direction: column;
+    height: auto;
+    border-left: none;
+  }
+
+  .dash-accs-box,
+  .dash-pays-box,
+  .dash-carts-box {
+    width: 90%;
+    margin: 20px auto;
+    height: auto;
+  }
+
+  .footer-real-boxes {
+    flex-wrap: wrap;
+  }
+
+  .footer-real-box {
+    width: 45%;
+    margin: 15px 0;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .main {
+    flex-direction: column;
+  }
+  .warning {
+    flex-direction: column;
+    height: auto;
+    padding: 10px;
+    text-align: center;
+  }
+  .warning p {
+    margin: 5px 0;
+  }
+  .warning button {
+    margin: 10px auto;
+  }
+
+  nav {
+    flex-direction: row;
+    gap: 2rem;
+  }
+  .nav-mid {
+    flex-direction: row;
+    gap: 2rem;
+  }
+
+  .dash-boxes div {
+    width: 100%;
+    height: 150px;
+  }
+
+  .dash-accs-box,
+  .dash-pays-box,
+  .dash-carts-box {
+    width: 100%;
+    margin: 15px 0;
+    box-shadow: none;
+  }
+
+  .boxestop,
+  .boxesbot {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .boxestop div,
+  .boxesbot div {
+    width: 100%;
+    height: 140px;
+  }
+
+  .footer-real-box {
+    width: 100%;
+    text-align: center;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    width: 90%;
+    margin: 20px auto;
+  }
+}

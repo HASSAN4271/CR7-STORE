@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="Adobe Express - file (3).png"
+      sizes="16x16"
+      type="image/png"
+    />
+    <link
+      rel="icon"
+      href="Adobe Express - file (3).png"
+      sizes="32x32"
+      type="image/png"
+    />
+    <link
+      rel="icon"
+      href="Adobe Express - file (3).png"
+      sizes="64x64"
+      type="image/png"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Sofia"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Allura&family=Alex+Brush&family=Great+Vibes&family=Rochester&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="contact.css" />
+    <title>Contact Us - My Store</title>
+  </head>
+  <body>
+    <!-- ///////////////////////////////////////////////////////////////////////////WARNING END////////////////////////////////////////////////////////////////// -->
+
+    <!-- ///////////////////////////////////////////////////////////////////////////NAVBAR START////////////////////////////////////////////////////////////////// -->
+    <nav>
+      <div class="nav-left">
+        <a href="index.html">
+          <div class="nav-logo"></div>
+          <p class="logo-name">
+            CR7
+            <span class="jer">STORE</span>
+          </p>
+        </a>
+      </div>
+      <div class="nav-mid">
+        <div id="home" class="nav-link">
+          <p><a href="index.html">HOME</a></p>
+        </div>
+        <div id="trend" class="nav-link">
+          <a href="trending.html">
+            <p>TRENDING</p>
+          </a>
+        </div>
+        <div id="jersey" class="jersey">
+          <p>JERSEYS</p>
+        </div>
+        <div id="about" class="nav-link">
+          <a href="about.html">
+            <p>ABOUT US</p>
+          </a>
+        </div>
+
+        <div id="wish" class="nav-link">
+          <a href="contact.html">
+            <p>CONTACT US</p>
+          </a>
+        </div>
+      </div>
+      <div class="nav-right">
+        <i class="fa-solid fa-magnifying-glass mag"></i>
+        <a href="account.html">
+          <button class="nav-btn">My Account</button>
+        </a>
+        <a href="cart.html"
+          ><i class="fa-solid fa-basket-shopping basket"></i
+        ></a>
+      </div>
+    </nav>
+    <!-- ///////////////////////////////////////////////////////////////////////////NAVBAR END////////////////////////////////////////////////////////////////// -->
+    <!-- ///////////////////////////////////////////////////////////////////////////SEARCH OVERLAY START////////////////////////////////////////////////////////////////// -->
+    <div class="search-overlay" id="searchOverlay">
+      <span class="close-btn" id="closeSearch">&times;</span>
+      <div class="search-box">
+        <input type="text" placeholder="Search products..." />
+        <button><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+    </div>
+    <!-- ///////////////////////////////////////////////////////////////////////////SEARCH OVERLAY END////////////////////////////////////////////////////////////////// -->
+
+    <!-- ///////////////////////////////////////////////////////////////////////////DROPDOWN START////////////////////////////////////////////////////////////////// -->
+    <div class="dropdown">
+      <div class="jersey-dropdown">
+        <div id="cr7-dropdown" class="dropdown-link">
+          <a href="cr7.html"> CR7 </a>
+        </div>
+        <div id="messi-dropdown" class="dropdown-link">
+          <a href="messi.html">Messi</a>
+        </div>
+        <div id="kroos-dropdown" class="dropdown-link">
+          <a href="maldini.html">Maldini</a>
+        </div>
+        <div id="madrid-dropdown" class="dropdown-link">
+          <a href="real.html">Real Madrid</a>
+        </div>
+        <div id="special-dropdown" class="dropdown-link">
+          <a href="special.html">Special Edition</a>
+        </div>
+      </div>
+    </div>
+    <!-- ///////////////////////////////////////////////////////////////////////////DROPDOWN END////////////////////////////////////////////////////////////////// -->
+    <section class="contact-page">
+      <h2>Contact Us</h2>
+      <p>
+        Have questions about your order, products, or anything else? We’d love
+        to hear from you.
+      </p>
+
+      <div class="contact-container">
+        <!-- Contact Form (Formspree) -->
+        <form
+          class="contact-form"
+          action="https://formspree.io/f/YOUR_FORM_ID"
+          method="POST"
+        >
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required />
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="_replyto" required />
+
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" required />
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+
+          <button type="submit">Send Message</button>
+        </form>
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+          <h3>Our Store</h3>
+          <p><strong>Address:</strong> 123 Sports Street, Lahore, Pakistan</p>
+          <p><strong>Email:</strong> support@yourstore.com</p>
+          <p><strong>Phone:</strong> +92 300 1234567</p>
+          <p><strong>Hours:</strong> Mon – Sat: 10AM – 8PM</p>
+        </div>
+      </div>
+
+      <!-- Google Maps -->
+      <div class="map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13624.40708961425!2d72.9902887!3d31.3837572!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39225b45df7f504d%3A0xd1ceccc3abf52586!2sUAF%20COMMUNITY%20COLLEGE%2C%20PARS!5e0!3m2!1sen!2s!4v1757244681156!5m2!1sen!2s"
+          width="100%"
+          height="450"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- WhatsApp Chat Button -->
+    <a href="https://wa.me/923001234567" class="whatsapp-btn" target="_blank">
+      💬
+    </a>
+    <!-- ///////////////////////////////////////////////////////////////////////////FOOTER START////////////////////////////////////////////////////////////////// -->
+    <div class="footer">
+      <div class="footer-links">
+        <div class="social-links">
+          <i class="fa-brands fa-facebook"></i>
+        </div>
+        <div class="social-links">
+          <i class="fa-brands fa-square-x-twitter"></i>
+        </div>
+        <div class="social-links">
+          <i class="fa-brands fa-square-instagram"></i>
+        </div>
+        <div class="social-links">
+          <i class="fa-brands fa-linkedin"></i>
+        </div>
+      </div>
+      <div class="footer-real">
+        <div class="footer-real-boxes">
+          <div class="footer-real-box">
+            <div class="footer-real-box-heading">SUPPORT</div>
+            <div class="footer-real-box-subtitle">
+              <p>About us</p>
+              <p>Contact us</p>
+              <p>Sign up</p>
+              <p>FAQ</p>
+              <p>Trach your order</p>
+            </div>
+          </div>
+          <div class="footer-real-box">
+            <div class="footer-real-box-heading">LEGAL</div>
+            <div class="footer-real-box-subtitle">
+              <p>Refund policy</p>
+              <p>Terms and Conditions</p>
+              <p>Privacy policy</p>
+              <p>Shipping policy</p>
+            </div>
+          </div>
+          <div class="footer-real-box">
+            <div class="footer-real-box-heading">CR7 STORE</div>
+            <div class="footer-real-box-subtitle">
+              <p style="color: white">
+                CR7 Store Pakistan's Fastest Growing sports store under CR7
+                Technoligies firm.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-copyright">
+          <p>Copyright © 2025 - Cyberriedtechnologies</p>
+        </div>
+      </div>
+    </div>
+    <a href="blog.html">
+      <button class="guide-button">📖</button>
+    </a>
+
+    <div class="curtain"></div>
+    <script src="cr7.js"></script>
+  </body>
+</html>

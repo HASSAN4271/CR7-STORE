@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="Adobe Express - file (3).png"
+      sizes="16x16"
+      type="image/png"
+    />
+    <link
+      rel="icon"
+      href="Adobe Express - file (3).png"
+      sizes="32x32"
+      type="image/png"
+    />
+    <link
+      rel="icon"
+      href="Adobe Express - file (3).png"
+      sizes="64x64"
+      type="image/png"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Sofia"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Allura&family=Alex+Brush&family=Great+Vibes&family=Rochester&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="dashboard.css" />
+    <title>CR7 | CR7 STORE</title>
+  </head>
+  <body>
+    <!-- ///////////////////////////////////////////////////////////////////////////PRELOADER START////////////////////////////////////////////////////////////////// -->
+
+    <!-- <div id="preloader">
+      <button class="loading-btn">
+        <span class="spinner"></span> Loading...
+      </button>
+    </div> -->
+    <!-- ///////////////////////////////////////////////////////////////////////////PRELOADER END////////////////////////////////////////////////////////////////// -->
+    <!-- ///////////////////////////////////////////////////////////////////////////WARNING START////////////////////////////////////////////////////////////////// -->
+
+    <div class="warning">
+      <p>
+        <i class="fa-solid fa-triangle-exclamation"></i>Important! Kindly ensure
+        to verify your Cash on Delivery (COD) order by reaching out to us on
+        WhatsApp at 9656992237 after placing the order. Thank you!
+      </p>
+      <button id="warningBtn">X</button>
+    </div>
+    <!-- ///////////////////////////////////////////////////////////////////////////WARNING END////////////////////////////////////////////////////////////////// -->
+
+    <!-- ///////////////////////////////////////////////////////////////////////////NAVBAR START////////////////////////////////////////////////////////////////// -->
+    <nav>
+      <div class="nav-left">
+        <a href="index.html">
+          <div class="nav-logo"></div>
+          <p class="logo-name">
+            CR7
+            <span class="jer">STORE</span>
+          </p>
+        </a>
+      </div>
+      <div class="nav-mid">
+        <div id="home" class="nav-link">
+          <a href="index.html">
+            <p>HOME</p>
+          </a>
+        </div>
+        <div id="trend" class="nav-link">
+          <a href="trending.html">
+            <p>TRENDING</p>
+          </a>
+        </div>
+        <div id="jersey" class="jersey">
+          <p>JERSEYS</p>
+        </div>
+        <div id="about" class="nav-link">
+          <a href="about.css">
+            <p>ABOUT US</p>
+          </a>
+        </div>
+        <div id="wish" class="nav-link">
+          <a href="contact.html">
+            <p>CONTACT US</p>
+          </a>
+        </div>
+      </div>
+      <div class="nav-right">
+        <i class="fa-solid fa-magnifying-glass mag"></i>
+        <a href="account.html">
+          <button class="nav-btn">My Account</button>
+        </a>
+        <a href="cart.html">
+          <i class="fa-solid fa-basket-shopping basket"></i>
+        </a>
+      </div>
+    </nav>
+    <!-- ///////////////////////////////////////////////////////////////////////////NAVBAR END////////////////////////////////////////////////////////////////// -->
+    <!-- ///////////////////////////////////////////////////////////////////////////SEARCH OVERLAY START////////////////////////////////////////////////////////////////// -->
+    <div class="search-overlay" id="searchOverlay">
+      <span class="close-btn" id="closeSearch">&times;</span>
+      <div class="search-box">
+        <input type="text" placeholder="Search products..." />
+        <button><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+    </div>
+    <!-- ///////////////////////////////////////////////////////////////////////////SEARCH OVERLAY END////////////////////////////////////////////////////////////////// -->
+
+    <!-- ///////////////////////////////////////////////////////////////////////////DROPDOWN START////////////////////////////////////////////////////////////////// -->
+    <div class="dropdown">
+      <div class="jersey-dropdown">
+        <div id="cr7-dropdown" class="dropdown-link">
+          <a href="cr7.html">CR7</a>
+        </div>
+        <div id="messi-dropdown" class="dropdown-link">
+          <a href="messi.html">Messi</a>
+        </div>
+        <div id="kroos-dropdown" class="dropdown-link">
+          <a href="maldini.html">Maldini</a>
+        </div>
+        <div id="madrid-dropdown" class="dropdown-link">
+          <a href="real.html">Real Madrid</a>
+        </div>
+        <div id="special-dropdown" class="dropdown-link">
+          <a href="special.html">Special Edition</a>
+        </div>
+      </div>
+    </div>
+    <!-- ///////////////////////////////////////////////////////////////////////////DROPDOWN END////////////////////////////////////////////////////////////////// -->
+
+    <!-- ///////////////////////////////////////////////////////////////////////////DASHBOARD BOXES START////////////////////////////////////////////////////////////////// -->
+    <div class="main">
+      <div class="dash-boxes">
+        <div class="dash-acc-box">
+          <i class="fa-solid fa-user"></i>
+          <p>User Info</p>
+          <span>View Your Information</span>
+        </div>
+        <div class="dash-pay-box">
+          <i class="fa-solid fa-credit-card"></i>
+          <p>Payment methods</p>
+          <span>View Payment Methods</span>
+        </div>
+        <div class="dash-cart-box">
+          <i class="fa-solid fa-basket-shopping"></i>
+          <p>Cart</p>
+          <span>View Your Cart</span>
+        </div>
+      </div>
+      <!-- ///////////////////////////////////////////////////////////////////////////DASHBOARD USER INFO START////////////////////////////////////////////////////////////////// -->
+
+      <div class="dash-acc hide">
+        <div class="dash-accs-box">
+          <div class="profile">
+            <input type="file" id="pfpInput" accept="image/*" hidden />
+
+            <img
+              id="pfpPreview"
+              src="default-avatar.png"
+              width="150"
+              height="150"
+            />
+            <label for="pfpInput" class="upload-label"
+              >Choose Profile Picture</label
+            >
+            <button id="removePfp" class="remove-btn">Remove Picture</button>
+            <div class="ss">
+              <p>Email:</p>
+              <span id="showEmail"></span>
+              <p>Phone:</p>
+              <span id="showPhone"></span>
+              <p>Address:</p>
+              <span id="showAddress"></span>
+            </div>
+          </div>
+          <button id="logoutBtn" class="logout-btn">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- ///////////////////////////////////////////////////////////////////////////DASHBOARD USER INFO END////////////////////////////////////////////////////////////////// -->
+
+      <!-- ///////////////////////////////////////////////////////////////////////////DASHBOARD BOXES END////////////////////////////////////////////////////////////////// -->
+
+      <!-- ///////////////////////////////////////////////////////////////////////////DASHBOARD PAYMENT START////////////////////////////////////////////////////////////////// -->
+
+      <div class="dash-pay hide">
+        <div class="dash-pays-box">
+          <div class="dash-pay-head">
+            <p>Select a <span class="pay-color">Payment </span> method</p>
+          </div>
+          <div class="payment-meth-boxes">
+            <div class="boxestop">
+              <div class="payment-box visa-box">
+                <span class="tick">✔</span>
+                <img
+                  src="https://www.visa.com.sg/dam/VCOM/regional/ve/romania/blogs/hero-image/visa-logo-800x450.jpg"
+                  alt=""
+                  width="300px"
+                  height="150px"
+                />
+                <p>VISA</p>
+              </div>
+              <div class="payment-box master-box">
+                <span class="tick">✔</span>
+                <img
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPMEm-efiVHsW0NsLe3lZ7lixMo3vJhGhO0w&s"
+                  alt=""
+                  height="150px"
+                  width="250px"
+                />
+                <p>Mastercard</p>
+              </div>
+            </div>
+            <div class="boxesbot">
+              <div class="payment-box paypal-box">
+                <span class="tick">✔</span>
+                <img
+                  src="https://thumbs.dreamstime.com/b/paypal-app-icon-payment-platform-paypal-app-icon-payment-platform-vector-illustration-financial-application-307045425.jpg"
+                  alt=""
+                  width="150px"
+                  height="150px"
+                />
+                <p>Paypal</p>
+              </div>
+              <div class="payment-box amex-box">
+                <span class="tick">✔</span>
+                <img
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYqZJ5rFq7NMoFC2MXe49NVQTa1cie00KyYA&s"
+                  alt=""
+                  height="150px"
+                  width="180px"
+                />
+                <p>AMEX</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ///////////////////////////////////////////////////////////////////////////DASHBOARD PAYMENT END////////////////////////////////////////////////////////////////// -->
+
+      <!-- ///////////////////////////////////////////////////////////////////////////DASHBOARD CART START////////////////////////////////////////////////////////////////// -->
+
+      <div class="dash-cart hide">
+        <div class="dash-carts-box">
+          <span>Cart</span>
+          <div class="cart-box">
+            <i class="fa-regular fa-bell"></i>
+            <p>Your cart is currently empty</p>
+          </div>
+          <a href="index.html">
+            <button>Return to shop</button>
+          </a>
+        </div>
+      </div>
+
+      <!-- ///////////////////////////////////////////////////////////////////////////DASHBOARD CART END////////////////////////////////////////////////////////////////// -->
+    </div>
+
+    <!-- <h2>Dashboard</h2>
+    <p>Email: <span id="showEmail"></span></p>
+    <p>Phone: <span id="showPhone"></span></p>
+    <p>Address: <span id="showAddress"></span></p> -->
+    <!-- ///////////////////////////////////////////////////////////////////////////FOOTER START////////////////////////////////////////////////////////////////// -->
+    <div class="footer">
+      <div class="footer-links">
+        <div class="social-links">
+          <i class="fa-brands fa-facebook"></i>
+        </div>
+        <div class="social-links">
+          <i class="fa-brands fa-square-x-twitter"></i>
+        </div>
+        <div class="social-links">
+          <i class="fa-brands fa-pinterest"></i>
+        </div>
+        <div class="social-links">
+          <i class="fa-brands fa-linkedin"></i>
+        </div>
+      </div>
+      <div class="footer-real">
+        <div class="footer-real-boxes">
+          <div class="footer-real-box">
+            <div class="footer-real-box-heading">SUPPORT</div>
+            <div class="footer-real-box-subtitle">
+              <p>About us</p>
+              <p>Contact us</p>
+              <p>Sign up</p>
+              <p>FAQ</p>
+              <p>Trach your order</p>
+            </div>
+          </div>
+          <div class="footer-real-box">
+            <div class="footer-real-box-heading">LEGAL</div>
+            <div class="footer-real-box-subtitle">
+              <p>Refund policy</p>
+              <p>Terms and Conditions</p>
+              <p>Privacy policy</p>
+              <p>Shipping policy</p>
+            </div>
+          </div>
+          <div class="footer-real-box">
+            <div class="footer-real-box-heading">CR7 STORE</div>
+            <div class="footer-real-box-subtitle">
+              <p style="color: white">
+                CR7 Store Pakistan's Fastest Growing sports store under CR7
+                Technoligies firm.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-copyright">
+          <p>Copyright © 2025 - Cyberriedtechnologies</p>
+        </div>
+      </div>
+    </div>
+    <button id="backToTop"><i class="fa-solid fa-arrow-up"></i></button>
+    <a href="blog.html">
+      <button class="guide-button"><i class="fa-solid fa-book"></i></button>
+    </a>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

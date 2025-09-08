@@ -1,0 +1,583 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f5f5f5;
+}
+@font-face {
+  font-family: "Brightwall";
+  src: url("fonts/Brightwall-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+/* <!-- ///////////////////////////////////////////////////////////////////////////WARNING STYLING START////////////////////////////////////////////////////////////////// --> */
+
+/* <!-- ///////////////////////////////////////////////////////////////////////////WARNING STYLING END////////////////////////////////////////////////////////////////// --> */
+
+/* <!-- ///////////////////////////////////////////////////////////////////////////NAVBAR STYLING START////////////////////////////////////////////////////////////////// --> */
+
+nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 10vh;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: white;
+  border-bottom: 1px solid #1da1db;
+}
+.nav-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 25%;
+}
+.nav-left a {
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+}
+.jer {
+  color: #1da1db;
+  font-family: "Brightwall", cursive;
+}
+.nav-logo {
+  width: 60px;
+  height: 40px;
+  margin-top: 15px;
+  margin-right: 20px;
+  background-image: url(logo1.png);
+  background-size: cover;
+}
+.logo-name {
+  font-size: 20px;
+}
+.nav-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  font-weight: bold;
+  width: 50%;
+  height: 100%;
+}
+.nav-mid div {
+  height: 100%;
+  line-height: 5rem;
+  transition: color linear 0.2s;
+}
+.nav-mid div a {
+  transition: color linear 0.2s;
+  text-decoration: none;
+  color: black;
+}
+.nav-mid div a:hover {
+  color: #1590c3;
+}
+.nav-mid div:hover {
+  cursor: pointer;
+  color: #1da1db;
+  border-bottom: 2px solid #1da1db;
+}
+.nav-right {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 10%;
+}
+.nav-right a {
+  color: black;
+}
+.nav-btn {
+  width: 100%;
+  padding: 8px;
+  color: white;
+  font-weight: bolder;
+  font-size: 16px;
+  background-color: #1da1db;
+  border-radius: 5px;
+  border-style: none;
+  cursor: pointer;
+}
+.nav-btn:hover {
+  background-color: #0b5a7c;
+}
+.mag {
+  transition: all linear 0.1s;
+}
+.mag:hover {
+  color: #1da1db;
+  cursor: pointer;
+}
+.basket {
+  transition: all linear 0.1s;
+}
+.basket:hover {
+  color: #1da1db;
+  cursor: pointer;
+}
+/* <!-- ///////////////////////////////////////////////////////////////////////////NAVBAR STYLING END////////////////////////////////////////////////////////////////// --> */
+
+/* <!-- ///////////////////////////////////////////////////////////////////////////DROPDOWN STYLING START////////////////////////////////////////////////////////////////// --> */
+.dropdown {
+  opacity: 0;
+  position: absolute;
+  top: 90px; /* keeps it under the navbar */
+  left: 0; /* aligns with navbar */
+  width: 100%; /* spans full width */
+  display: flex;
+  justify-content: center;
+  height: auto;
+  z-index: 1000;
+  transition: opacity 0.4s ease-out;
+  pointer-events: none;
+}
+.jersey {
+  position: relative;
+}
+.jersey-dropdown {
+  margin: 0;
+  position: relative; /* relative, not absolute */
+  display: flex;
+  flex-direction: column;
+  margin-top: 45px;
+  margin-left: 100px;
+  align-items: center;
+}
+
+.jersey-dropdown div {
+  border-bottom: 1px dashed gray;
+  width: 200px; /* fixed width looks cleaner */
+  padding: 12px;
+  color: white;
+  background-color: #192a3d;
+}
+.jersey-dropdown a {
+  text-decoration: none;
+  color: white;
+}
+.jersey-dropdown a:hover {
+  color: #1da1db;
+}
+.jersey-dropdown div:hover {
+  color: #1da1db;
+}
+/* SEARCH OVERLAY */
+.search-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 2000;
+}
+
+.search-overlay.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  width: 60%;
+  max-width: 600px;
+  border-bottom: 2px solid #1da1db;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px;
+  font-size: 40px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+}
+
+.search-box input::placeholder {
+  font-size: 40px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.search-box button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  color: white;
+}
+
+.close-btn {
+  position: absolute;
+  top: 25px;
+  right: 40px;
+  font-size: 35px;
+  color: white;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.close-btn:hover {
+  color: #1da1db;
+}
+
+/* <!-- ///////////////////////////////////////////////////////////////////////////DROPDOWN STYLING END////////////////////////////////////////////////////////////////// --> */
+.contact-page {
+  padding: 60px 10%;
+  background: #fff;
+}
+
+.contact-page h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.contact-page p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 40px;
+}
+
+/* Contact Form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  background: #f9f9f9;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.contact-form label {
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #333;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.contact-form button {
+  background: #1da1db;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.contact-form button:hover {
+  background: #148cbf;
+}
+
+/* Contact Info */
+.contact-info {
+  background: #f9f9f9;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.contact-info h3 {
+  margin-bottom: 15px;
+  color: #222;
+}
+
+.contact-info p {
+  margin-bottom: 10px;
+  color: #555;
+  font-size: 0.95rem;
+}
+.guide-button {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  width: 100px;
+  height: 100px;
+  border: none;
+  border-radius: 50%; /* makes it circular */
+  background-color: orange; /* deep navy */
+  color: white;
+  font-size: 50px;
+  cursor: pointer;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+.guide-button:hover {
+  background-color: #1590c3; /* hover color */
+  transform: translateY(-5px);
+  transform: scale(1.1);
+}
+
+/* SEARCH OVERLAY */
+.search-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 2000;
+}
+
+.search-overlay.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  width: 60%;
+  max-width: 600px;
+  border-bottom: 2px solid #1da1db;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px;
+  font-size: 40px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+}
+
+.search-box input::placeholder {
+  font-size: 40px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.search-box button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  color: white;
+}
+
+.close-btn {
+  position: absolute;
+  top: 25px;
+  right: 40px;
+  font-size: 35px;
+  color: white;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.close-btn:hover {
+  color: #1da1db;
+}
+/* Map */
+.map {
+  margin-top: 30px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* WhatsApp Button */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25d366;
+  color: #fff;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+  z-index: 1000;
+}
+
+.whatsapp-btn:hover {
+  transform: scale(1.1);
+}
+/* <!-- ////////////////////////////////////////////////////////////FOOTER STYLING START////////////////////////////////////////////////////////////////// --> */
+/* <!-- ////////////////////////////////////////////////////////////FOOTER LINKS STYLING////////////////////////////////////////////////////////////////// --> */
+.footer {
+  height: 70vh;
+  width: 100%;
+  margin-top: 100px;
+}
+.footer-links {
+  margin-top: 100px;
+  height: 10%;
+  width: 70%;
+  display: flex;
+  justify-self: center;
+  border: 2px solid #1da1db;
+}
+.social-links {
+  width: 25%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px solid #1da1db;
+  transition: all linear 0.1s;
+}
+.social-links:hover {
+  color: #1da1db;
+  cursor: pointer;
+}
+/* <!-- ////////////////////////////////////////////////////////////FOOTER REAL STYLING START////////////////////////////////////////////////////////////////// --> */
+.footer-real {
+  height: 90%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-content: space-evenly;
+  background-color: #19196f;
+}
+.footer-real-boxes {
+  height: 90%;
+  width: 88%;
+  display: flex;
+  justify-content: space-evenly;
+}
+.footer-real-box {
+  height: 90%;
+  width: 20%;
+  gap: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.footer-real-box-heading {
+  color: white;
+  font-weight: bolder;
+  font-size: 18px;
+}
+.footer-real-box-subtitle {
+  font-size: 17px;
+  line-height: 1.5rem;
+  color: rgba(223, 205, 205, 0.76);
+}
+.footer-copyright {
+  font-size: 17px;
+  line-height: 1.5rem;
+  color: rgba(223, 205, 205, 0.76);
+}
+.curtain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  z-index: 3000; /* above everything */
+  animation: curtainSlide 1.5s ease forwards;
+}
+
+@keyframes curtainSlide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* ---------------- Responsive Navbar ---------------- */
+
+/* Tablets (≤ 992px) */
+@media (max-width: 992px) {
+  nav {
+    flex-direction: column;
+    height: auto;
+    padding: 10px 0;
+  }
+
+  .nav-left {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+
+  .nav-mid {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 10px;
+  }
+
+  .nav-right {
+    width: 100%;
+    justify-content: center;
+    gap: 15px;
+  }
+}
+
+/* Mobiles (≤ 600px) */
+@media (max-width: 600px) {
+  .nav-mid {
+    flex-direction: column;
+
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-right {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-btn {
+    width: 90%;
+    max-width: 250px;
+  }
+}
+/* Mobile Fix */
+@media (max-width: 600px) {
+  .nav-mid div {
+    height: auto; /* remove fixed height */
+    line-height: normal; /* reset spacing */
+    padding: 10px 0; /* add smaller padding */
+  }
+
+  .nav-mid {
+    flex-direction: row;
+    gap: 2rem; /* reduce gap between links */
+  }
+}
